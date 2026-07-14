@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - QuantumShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                Quantum<span>Shop</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" style="display: none;">0</span>
+                </button>
+                <div id="navbar-user-menu" class="user-profile-menu">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Wrapper -->
+    <div class="checkout-wrapper">
+        <!-- Billing / Shipping Details Form -->
+        <main class="glass-container checkout-card">
+            <h2 style="margin-bottom:1.5rem;">Shipping & Payment</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="shipping-address">Delivery Address</label>
+                    <textarea id="shipping-address" name="address" class="form-control" placeholder="Enter complete delivery address..." rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group" style="margin-top: 2rem;">
+                    <label>Select Payment Method</label>
+                    <div class="payment-methods-grid">
+                        
+                        <label class="payment-radio-label selected">
+                            <input type="radio" name="payment_method" value="UPI" checked>
+                            <span class="payment-icon">📱</span>
+                            <span class="payment-name">UPI</span>
+                        </label>
+
+                        <label class="payment-radio-label">
+                            <input type="radio" name="payment_method" value="Credit Card">
+                            <span class="payment-icon">💳</span>
+                            <span class="payment-name">Credit Card</span>
+                        </label>
+
+                        <label class="payment-radio-label">
+                            <input type="radio" name="payment_method" value="Debit Card">
+                            <span class="payment-icon">💵</span>
+                            <span class="payment-name">Debit Card</span>
+                        </label>
+
+                        <label class="payment-radio-label">
+                            <input type="radio" name="payment_method" value="Net Banking">
+                            <span class="payment-icon">🏦</span>
+                            <span class="payment-name">Net Banking</span>
+                        </label>
+
+                        <label class="payment-radio-label">
+                            <input type="radio" name="payment_method" value="Cash on Delivery">
+                            <span class="payment-icon">📦</span>
+                            <span class="payment-name">Cash on Delivery</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit" style="margin-top:2.5rem; font-size:1.1rem; padding:1.2rem;">
+                    Place Order Now 🛍️
+                </button>
+            </form>
+        </main>
+
+        <!-- Sidebar Summary -->
+        <aside class="glass-container cart-sidebar">
+            <h3 class="summary-title">Summary</h3>
+            <div id="checkout-items-summary" style="margin-bottom:1.5rem;">
+                <!-- Loaded dynamically via script.js -->
+                <p style="color:var(--text-muted);">Loading summary...</p>
+            </div>
+            <div class="summary-row" style="border-top:1px solid var(--border-color); padding-top:1rem;">
+                <span>Delivery</span>
+                <span style="color: #00ff78; font-weight:700;">FREE</span>
+            </div>
+            <div class="summary-row total">
+                <span>Grand Total</span>
+                <span id="checkout-grand-total">₹0</span>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 QuantumShop. Designed with <span>♥</span> for the Python-FSD Course.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

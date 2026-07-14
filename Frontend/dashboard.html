@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QuantumShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                Quantum<span>Shop</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" style="display: none;">0</span>
+                </button>
+                <div id="navbar-user-menu" class="user-profile-menu">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Core Container -->
+    <div class="dashboard-wrapper" id="dashboard-page">
+        
+        <!-- Header welcome banner -->
+        <div class="dashboard-header">
+            <div>
+                <h2 id="dash-welcome">Welcome to your Dashboard</h2>
+                <p style="color:var(--text-muted); margin-top:0.4rem;">Manage purchases, wishlist, and profile details.</p>
+            </div>
+        </div>
+
+        <!-- Admin Tab Navigation Menu (Hidden by default, displayed via script.js if user is admin) -->
+        <nav class="dashboard-tabs" id="dash-admin-tabs-nav" style="display: none;">
+            <button class="dash-tab-btn active" data-tab="customers">Customers</button>
+            <button class="dash-tab-btn" data-tab="categories">Categories</button>
+            <button class="dash-tab-btn" data-tab="products">Products</button>
+            <button class="dash-tab-btn" data-tab="cart">Active Carts</button>
+            <button class="dash-tab-btn" data-tab="orders">Orders</button>
+        </nav>
+
+        <!-- A. CUSTOMER DASHBOARD VIEW -->
+        <div id="customer-dashboard-view">
+            <!-- Stats overview cards -->
+            <div class="dashboard-grid-stats">
+                <div class="glass-container stat-card">
+                    <div class="stat-icon">🛍️</div>
+                    <div class="stat-value" id="cust-stat-total-orders">0</div>
+                    <div class="stat-label">Total Orders placed</div>
+                </div>
+                <div class="glass-container stat-card">
+                    <div class="stat-icon">⌛</div>
+                    <div class="stat-value" id="cust-stat-active-orders">0</div>
+                    <div class="stat-label">Active Shipments</div>
+                </div>
+                <div class="glass-container stat-card">
+                    <div class="stat-icon">✓</div>
+                    <div class="stat-value" id="cust-stat-delivered-orders">0</div>
+                    <div class="stat-label">Delivered Orders</div>
+                </div>
+            </div>
+            
+            <!-- Wishlist grid -->
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.6rem;">Your Wishlist ❤️</h3>
+            <div class="products-grid" id="cust-wishlist-grid" style="margin-top: 1rem;">
+                <!-- Wishlist items rendered dynamically -->
+                <p style="color:var(--text-muted);">Your wishlist is empty.</p>
+            </div>
+        </div>
+
+        <!-- B. ADMIN DASHBOARD PANEL VIEW (Loaded dynamically via script.js based on selected Tab) -->
+        <div id="admin-dashboard-view" style="display: none;">
+            <div class="dashboard-main-area" id="admin-panels-container">
+                <!-- Inner panels injection -->
+                <p style="color:var(--text-muted);">Initializing Admin interface...</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 QuantumShop. Designed with <span>♥</span> for the Python-FSD Course.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

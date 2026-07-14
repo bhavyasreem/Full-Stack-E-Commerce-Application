@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - QuantumShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                Quantum<span>Shop</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html" class="active">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" style="display: none;">0</span>
+                </button>
+                <div id="navbar-user-menu" class="user-profile-menu">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Layout -->
+    <div class="cart-wrapper" id="cart-page">
+        <!-- Main items list -->
+        <main class="cart-main">
+            <div class="cart-title-container">
+                <h2>Your Shopping Cart</h2>
+                <p style="color:var(--text-muted); margin-top:0.4rem;">Review the products added before checking out</p>
+            </div>
+            
+            <div class="cart-items-list" id="cart-items-list">
+                <!-- Cart items loaded dynamically from DB -->
+                <p style="color:var(--text-muted);">Loading cart...</p>
+            </div>
+        </main>
+
+        <!-- Totals summary sidebar -->
+        <aside class="glass-container cart-sidebar">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax (GST 18%)</span>
+                <span id="cart-tax">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span style="color: #00ff78; font-weight:700;">FREE</span>
+            </div>
+            <div class="summary-row total">
+                <span>Grand Total</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            
+            <button class="btn-checkout" id="cart-checkout-btn" style="display: none;">
+                Proceed to Checkout 💳
+            </button>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 QuantumShop. Designed with <span>♥</span> for the Python-FSD Course.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

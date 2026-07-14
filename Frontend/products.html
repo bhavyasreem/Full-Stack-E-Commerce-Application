@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Catalogue - QuantumShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                Quantum<span>Shop</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" style="display: none;">0</span>
+                </button>
+                <div id="navbar-user-menu" class="user-profile-menu">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Catalogue Wrapper -->
+    <div class="catalog-wrapper">
+        
+        <!-- Sidebar Filters -->
+        <aside class="glass-container filter-sidebar">
+            <div class="filter-group">
+                <div class="filter-title">Filter by Category</div>
+                <div class="filter-options" id="sidebar-categories-list">
+                    <!-- Categories loaded dynamically from DB -->
+                    <p style="color:var(--text-muted);">Loading categories...</p>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-title">Price Range (₹)</div>
+                <div class="price-range-inputs">
+                    <input type="number" id="price-min" class="form-control" placeholder="Min" style="padding: 0.5rem 0.8rem;">
+                    <span>to</span>
+                    <input type="number" id="price-max" class="form-control" placeholder="Max" style="padding: 0.5rem 0.8rem;">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="catalog-main">
+            <!-- Search bar -->
+            <div class="search-bar-wrap">
+                <div class="search-input-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" class="form-control" placeholder="Search products, brands, or categories...">
+                </div>
+            </div>
+
+            <!-- Total count/stats -->
+            <div class="catalog-stats">
+                <span id="catalog-stats-text">Showing 0 products</span>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="catalog-products">
+                <!-- Products loaded dynamically from DB -->
+                <p style="color:var(--text-muted);">Loading catalog...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 QuantumShop. Designed with <span>♥</span> for the Python-FSD Course.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
