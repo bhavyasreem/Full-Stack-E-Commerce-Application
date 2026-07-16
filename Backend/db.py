@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://Doremon_12:Dairymilk%400909@cluster0.zx7ka0h.mongodb.net/")
+MONGO_URI = os.getenv("MONGO_URI", "...")
 
 # Connect to MongoDB
 try:
